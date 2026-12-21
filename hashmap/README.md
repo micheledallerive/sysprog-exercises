@@ -22,21 +22,23 @@ You must create a map that can store keys and values of arbitrary sizes, handlin
 
 ### Map Management
 * **`hashmap_create`**: Allocates and initializes the map metadata and the bucket array. Returns `NULL` if `num_buckets` is 0.
-* **`hashmap_put`**: Inserts a key-value pair. If the key already exists, update the value. 
+* **`hashmap_put`**: Inserts a key-value pair. If the key already exists, update the value.
 * **`hashmap_get`**: Retrieves a pointer to the value associated with a key.
 * **`hashmap_remove`**: Removes a specific key and its associated value from the map.
 * **`hashmap_clear`**: Removes all entries without destroying the map itself.
 * **`hashmap_free`**: Deallocates all entries and the map structure.
+* **`hashmap_load_factor`**: The size of the hashmap relative to the number of buckets.
 
 Example user usage:
 ```c
-struct hashmap *map = HASHMAP_CREATE(1024, int, double);
+hashmap_t *map = HASHMAP_CREATE(1024, int, double);
 int key = 42;
 double value = 3.14;
 hashmap_put(map, &key, &value);
-double retrieved;
-if (hashmap_get(map, &key, &retrieved)) {
-    // retrieved now holds 3.14
+void *out;
+if (hashmap_get(map, &key, &out)) {
+    // retrieved holds 3.14
+    double retrieved = *(double *)out;
 }
 hashmap_free(map);
 ```
@@ -56,7 +58,7 @@ Example usage:
 hashmap_iterator_t *it = hashmap_iterator_create(map);
 
 while (hashmap_iterator_next(it)) {
-    void *key = hashmap_iterator_key(it);
+    const void *key = hashmap_iterator_key(it);
     void *value = hashmap_iterator_value(it);
     /* use key and value */
 }

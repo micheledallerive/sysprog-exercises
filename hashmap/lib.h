@@ -31,7 +31,7 @@ hashmap_t *hashmap_create(size_t num_buckets, size_t key_size,
 
 void hashmap_free(hashmap_t *map);
 
-bool hashmap_put(hashmap_t *map, void *key, void *value);
+bool hashmap_put(hashmap_t *map, const void *key, void *value);
 bool hashmap_get(const hashmap_t *map, const void *key, void **out_value);
 bool hashmap_contains(const hashmap_t *map, const void *key);
 void hashmap_remove(hashmap_t *map, const void *key);
